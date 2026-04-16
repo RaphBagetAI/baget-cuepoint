@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CuePoint - Themed Podcast Network</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@700&family=Plus+Jakarta+Sans&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: #0F172A;
+      background: #FFFFFF;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Layout Container */
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      justify-content: space-between;
+    }
+
+    /* Header */
+    header {
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+    header h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      background: linear-gradient(90deg, #7C3AED, #EC4899, #F97316);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
+    header p {
+      color: #475569;
+      font-size: 1rem;
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #7C3AED 0%, #EC4899 50%, #F97316 90%);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+      color: #FFFFFF;
+      padding: 32px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+
+    .hero h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin: 0 0 12px 0;
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+    .hero p {
+      font-size: 1rem;
+      margin: 0 0 24px 0;
+      line-height: 1.4;
+    }
+
+    .countdown {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      font-size: 1.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(255 255 255 / 0.15);
+      border-radius: 8px;
+      padding: 10px 20px;
+      margin: 0 auto 16px auto;
+      width: fit-content;
+      font-feature-settings: "liga" off;
+      user-select: none;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    /* Form Section */
+    form {
+      background: rgba(248,250,252,0.85);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #0F172A;
+    }
+
+    input[type="email"], select {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #0F172A;
+      outline-offset: 3px;
+      transition: outline-color 0.3s ease;
+    }
+    input[type="email"]:focus, select:focus {
+      outline: 3px solid #7C3AED;
+      border-color: #7C3AED;
+    }
+
+    button {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(90deg, #7C3AED, #EC4899, #F97316);
+      border: none;
+      border-radius: 12px;
+      color: white;
+      padding: 12px 0;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+      transition: background 0.3s ease;
+    }
+    button:hover, button:focus {
+      background: linear-gradient(90deg, #9D5CF4, #F14E8D, #FA7728);
+      outline: none;
+    }
+
+    .success-message, .error-message {
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+    .success-message {
+      background-color: #DCFCE7;
+      color: #166534;
+    }
+    .error-message {
+      background-color: #FEE2E2;
+      color: #B91C1C;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94A3B8;
+      margin-top: 48px;
+      padding-bottom: 20px;
+    }
+
+    /* Responsive Typo */
+    @media (min-width: 480px) {
+      header h1 {
+        font-size: 3.25rem;
+      }
+      .hero h2 {
+        font-size: 2.25rem;
+      }
+      .countdown {
+        font-size: 2rem;
+      }
+    }
+  </style>
+  <link href="https://cdn.jsdelivr.net/npm/jetbrains-mono@latest/css/jetbrains-mono.min.css" rel="stylesheet" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>CuePoint</h1>
+      <p>The Themed Podcast Network That Turns Prompts Into Perspectives</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Next Prompt Countdown">
+        <h2>Next Prompt Drops In</h2>
+        <div id="countdown" class="countdown" aria-live="polite" aria-atomic="true">Loading...</div>
+        <p>Join the synchronized podcast network where every host interprets the monthly theme their own way.</p>
+      </section>
+
+      <section aria-label="Join CuePoint Creator Waitlist">
+        <form id="waitlistForm" novalidate>
+          <label for="email">Your Email</label>
+          <input type="email" id="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+
+          <label for="role">I am a</label>
+          <select id="role" name="role" required>
+            <option value="" disabled selected>Select your role</option>
+            <option value="creator">Creator</option>
+            <option value="listener">Listener</option>
+          </select>
+
+          <button type="submit">Join Waitlist</button>
+
+          <div id="formMessage" role="alert" aria-live="assertive" style="display:none"></div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 CuePoint. All rights reserved.
+    </footer>
+  </div>
+
+  <script>
+    // Countdown logic to next prompt drop - hardcoded to Day 21 of every month at 12:00 PM UTC
+    function getNextPromptDrop() {
+      const now = new Date();
+      const year = now.getUTCFullYear();
+      let month = now.getUTCMonth();
+      let dropDate = new Date(Date.UTC(year, month, 21, 12, 0, 0));
+      if (now > dropDate) {
+        month += 1;
+        dropDate = new Date(Date.UTC(year, month, 21, 12, 0, 0));
+      }
+      return dropDate;
+    }
+
+    function updateCountdown() {
+      const countdownEl = document.getElementById('countdown');
+      const now = new Date();
+      const drop = getNextPromptDrop();
+      const diff = drop - now;
+
+      if (diff <= 0) {
+        countdownEl.textContent = 'Prompt Drop Day!';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      countdownEl.textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Waitlist form submission
+    const waitlistForm = document.getElementById('waitlistForm');
+    const formMessage = document.getElementById('formMessage');
+
+    waitlistForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      formMessage.style.display = 'none';
+      formMessage.textContent = '';
+
+      const email = waitlistForm.email.value.trim();
+      const role = waitlistForm.role.value;
+
+      if (!email || !role) {
+        formMessage.style.display = 'block';
+        formMessage.textContent = 'Please fill out both email and role.';
+        formMessage.className = 'error-message';
+        return;
+      }
+
+      try {
+        const response = await fetch('https://app.baget.ai/api/public/databases/8f39eaec-608a-4d8e-976b-7cdbe7ed603c/rows', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ data: { email, role } }),
+        });
+
+        if (response.ok) {
+          waitlistForm.reset();
+          formMessage.style.display = 'block';
+          formMessage.textContent = 'Thanks — we will be in touch.';
+          formMessage.className = 'success-message';
+        } else {
+          throw new Error('Failed to submit.');
+        }
+      } catch (error) {
+        formMessage.style.display = 'block';
+        formMessage.textContent = 'An error occurred. Please try again later.';
+        formMessage.className = 'error-message';
+      }
+    });
+  </script>
+</body>
+</html>
